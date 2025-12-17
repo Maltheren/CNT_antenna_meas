@@ -1,15 +1,15 @@
 import pandas as pd
-import senpai
+import SENparser
 import seaborn as sns
 import matplotlib.pyplot as plt
 import numpy as np
 
 if __name__ == "__main__":
-    file = senpai.file_fetch("mismatch2.log")
+    file = SENparser.file_fetch("mismatch2.log")
 
-    I_max_16 = senpai.file_get_meas("ipeak_16", file)
-    I_max_150 = senpai.file_get_meas("ipeak_150", file)
-    phi = senpai.file_get_meas("phaseshift", file)
+    I_max_16 = SENparser.file_get_meas("ipeak_16", file)
+    I_max_150 = SENparser.file_get_meas("ipeak_150", file)
+    phi = SENparser.file_get_meas("phaseshift", file)
 
     data = pd.DataFrame()
     data["150ohm"] = I_max_150
